@@ -1,0 +1,48 @@
+# Настройки кастомного префикса
+custom-prefix:
+  min-length: 2
+  max-length: 16
+  # Приоритет префикса в LuckPerms
+  priority: 100
+  # Шаблон оформления. {prefix} заменяется на текст игрока
+  format: "<white>[{prefix}<white>] "
+
+  # Запрет использования стилей текста (true = запрещено, false = разрешено)
+  deny-formats:
+    obfuscated: true    # &k / <obfuscated> / <magic>
+    bold: true          # &l / <bold> / <b>
+    underline: true     # &n / <underlined> / <u>
+    strikethrough: true # &m / <strikethrough> / <st>
+    italic: false       # &o / <italic> / <i> (оставлено разрешенным)
+  # Чёрный список слов/корней
+  blocked-words:
+    - "admin"
+    - "админ"
+    - "moder"
+    - "модер"
+    - "helper"
+    - "хелпер"
+    - "owner"
+    - "овнер"
+    - "creator"
+    - "создатель"
+    - "dev"
+    - "дев"
+    - "tech"
+    - "тех"
+    - "staff"
+    - "персонал"
+
+messages:
+  prefix: "<gray>[<gradient:#55ff55:#55ffff>Префиксы</gradient>] </gray>"
+  no-permission: "<red>У вас нет прав для выполнения этой команды!"
+  set-success: "<green>Ваш префикс успешно изменен на: <white>{prefix}"
+  clear-success: "<green>Ваш личный префикс был сброшен."
+  too-short: "<red>Префикс слишком короткий! Мин. длина символов: {min}"
+  too-long: "<red>Префикс слишком длинный! Макс. длина символов: {max}"
+  blocked-word: "<red>Префикс содержит запрещённое слово или статус!"
+  format-not-allowed: "<red>Использование стилей форматирования (&l, &m, &n, &k) запрещено!"
+  player-not-found: "<red>Игрок не найден!"
+  admin-set-success: "<green>Вы изменили префикс игроку <yellow>{player}</yellow> на: <white>{prefix}"
+  admin-clear-success: "<green>Вы сбросили префикс игроку <yellow>{player}</yellow>."
+  reload-success: "<green>Конфигурация успешно перезагружена!"
