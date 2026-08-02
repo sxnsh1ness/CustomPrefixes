@@ -39,22 +39,30 @@ public class PrefixExpansion extends PlaceholderExpansion {
     public @Nullable String onRequest(OfflinePlayer player, @NotNull String params) {
         if (player == null) return "";
 
-        // Быстрое получение кэшированных данных игрока из LuckPerms
         User user = LuckPermsProvider.get().getUserManager().getUser(player.getUniqueId());
         if (user == null) return "";
 
-        String prefix = user.getCachedData().getMetaData().getPrefix();
-        if (prefix == null) prefix = "";
+        // Кастомный префикс из MetaNode
+        String customPrefix = user.getCachedData().getMetaData().getMetaValue("custom-prefix");
+        if (customPrefix == null) customPrefix = "";
+
+        // Префикс группы из LuckPerms
+        String groupPrefix = user.getCachedData().getMetaData().getPrefix();
+        if (groupPrefix == null) groupPrefix = "";
 
         return switch (params.toLowerCase()) {
-            // Возвращает префикс в формате MiniMessage (например: <white>[<red>VIP<white>] )
-            case "prefix" -> prefix;
+            // Только кастомный префикс
+            case "prefix" -> customPrefix;
+            case "prefix_legacy" -> plugin.toLegacyColors(customPrefix);
+            case "prefix_plain" -> plugin.getMiniMessage().stripTags(customPrefix).trim();
 
-            // Возвращает префикс с конвертацией в классические § цвета (для старых скорбордов/табов)
-            case "prefix_legacy" -> plugin.toLegacyColors(prefix);
+            // Только префикс группы
+            case "group_prefix" -> groupPrefix;
+            case "group_prefix_legacy" -> plugin.toLegacyColors(groupPrefix);
 
-            // Возвращает префикс без цвета и тегов (например: [VIP] )
-            case "prefix_plain" -> plugin.getMiniMessage().stripTags(prefix).trim();
+            // Объединенный префикс (Группа + Кастомный)
+            case "combined" -> groupPrefix + customPrefix;
+            case "combined_legacy" -> plugin.toLegacyColors(groupPrefix + customPrefix);
 
             default -> null;
         };

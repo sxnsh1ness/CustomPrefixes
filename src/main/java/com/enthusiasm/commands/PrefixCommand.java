@@ -80,8 +80,8 @@ public class PrefixCommand implements TabExecutor {
                 String formatTemplate = plugin.getConfig().getString("custom-prefix.format", "<white>[{prefix}<white><reset>] ");
                 String finalPrefix = formatTemplate.replace("{prefix}", processedInput);
 
-                int priority = plugin.getConfig().getInt("custom-prefix.priority", 100);
-                plugin.getLuckPermsService().setPrefix(player.getUniqueId(), finalPrefix, priority)
+                //int priority = plugin.getConfig().getInt("custom-prefix.priority", 100);
+                plugin.getLuckPermsService().setPrefix(player.getUniqueId(), finalPrefix)
                         .thenRun(() -> player.sendMessage(plugin.getMsg("set-success")
                                 .replaceText(b -> b.matchLiteral("{prefix}").replacement(mm.deserialize(finalPrefix)))));
             }
@@ -114,7 +114,7 @@ public class PrefixCommand implements TabExecutor {
                         return;
                     }
 
-                    plugin.getLuckPermsService().setPrefix(uuid, finalPrefix, priority)
+                    plugin.getLuckPermsService().setPrefix(uuid, finalPrefix)
                             .thenRun(() -> sender.sendMessage(plugin.getMsg("admin-set-success")
                                     .replaceText(b -> b.matchLiteral("{player}").replacement(targetName))
                                     .replaceText(b -> b.matchLiteral("{prefix}").replacement(mm.deserialize(finalPrefix)))));
