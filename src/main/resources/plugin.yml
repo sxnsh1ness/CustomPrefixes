@@ -3,6 +3,7 @@ version: 1.0.0
 main: com.enthusiasm.CustomPrefixesPlugin
 api-version: '1.21'
 depend: [LuckPerms]
+softdepend: [PlaceholderAPI]
 commands:
   prefix:
     description: Главная команда управления префиксами
