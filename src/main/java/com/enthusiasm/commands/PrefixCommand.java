@@ -1,6 +1,6 @@
-package com.enthusiasm.customPrefixes.commands;
+package com.enthusiasm.commands;
 
-import com.enthusiasm.customPrefixes.CustomPrefixesPlugin;
+import com.enthusiasm.CustomPrefixesPlugin;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -77,7 +77,7 @@ public class PrefixCommand implements TabExecutor {
                     }
                 }
 
-                String formatTemplate = plugin.getConfig().getString("custom-prefix.format", "<white>[{prefix}<white>] ");
+                String formatTemplate = plugin.getConfig().getString("custom-prefix.format", "<white>[{prefix}<white><reset>] ");
                 String finalPrefix = formatTemplate.replace("{prefix}", processedInput);
 
                 int priority = plugin.getConfig().getInt("custom-prefix.priority", 100);
@@ -108,7 +108,6 @@ public class PrefixCommand implements TabExecutor {
                 String finalPrefix = formatTemplate.replace("{prefix}", processedInput);
                 int priority = plugin.getConfig().getInt("custom-prefix.priority", 100);
 
-                // Поиск UUID по имени (поддерживает оффлайн игроков)
                 plugin.getLuckPermsService().getUniqueId(targetName).thenAccept(uuid -> {
                     if (uuid == null) {
                         sender.sendMessage(plugin.getMsg("player-not-found"));
@@ -133,7 +132,6 @@ public class PrefixCommand implements TabExecutor {
 
                 String targetName = args[1];
 
-                // Поиск UUID по имени (поддерживает оффлайн игроков)
                 plugin.getLuckPermsService().getUniqueId(targetName).thenAccept(uuid -> {
                     if (uuid == null) {
                         sender.sendMessage(plugin.getMsg("player-not-found"));
@@ -253,8 +251,6 @@ public class PrefixCommand implements TabExecutor {
 
         if (args.length == 2) {
             String sub = args[0].toLowerCase();
-
-            // Подтягивание ников оффлайн и онлайн игроков для команд админа
             if ((sub.equals("setplayer") || sub.equals("clearplayer")) && sender.hasPermission("multiprefix.admin")) {
                 List<String> playerNames = Arrays.stream(Bukkit.getOfflinePlayers())
                         .map(OfflinePlayer::getName)
@@ -273,7 +269,6 @@ public class PrefixCommand implements TabExecutor {
             List<String> hints = List.of("&a", "&b", "&c", "&e", "&#ff5555", "<red>", "<gradient:#ffaa00:#ff5555>");
             return StringUtil.copyPartialMatches(args[2], hints, new ArrayList<>());
         }
-
         return List.of();
     }
 }

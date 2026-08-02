@@ -1,10 +1,12 @@
-package com.enthusiasm.customPrefixes;
+package com.enthusiasm;
 
-import com.enthusiasm.customPrefixes.commands.PrefixCommand;
-import com.enthusiasm.customPrefixes.hooks.LuckPermsService;
+import com.enthusiasm.commands.PrefixCommand;
+import com.enthusiasm.hooks.LuckPermsService;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.Objects;
 
 public final class CustomPrefixesPlugin extends JavaPlugin {
 
@@ -15,12 +17,7 @@ public final class CustomPrefixesPlugin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
         luckPermsService = new LuckPermsService();
-        getCommand("prefix").setExecutor(new PrefixCommand(this));
-    }
-
-    @Override
-    public void onDisable() {
-
+        Objects.requireNonNull(getCommand("prefix")).setExecutor(new PrefixCommand(this));
     }
 
     public Component getMsg(String key) {
